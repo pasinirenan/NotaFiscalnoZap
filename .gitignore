@@ -1,0 +1,7 @@
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Mockup files (used for reference only)
+mockup-tela*.html
+SETUP-GOOGLE-SHEETS.html
