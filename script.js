@@ -43,16 +43,15 @@ document.addEventListener('DOMContentLoaded', function() {
             const whatsapp = input.value.trim();
             
             if (!whatsapp) {
-                alert('Por favor, insira seu WhatsApp ou Email.');
+                alert('Por favor, insira seu WhatsApp.');
                 return;
             }
             
-            // Validação básica de email ou telefone
-            const isEmail = whatsapp.includes('@');
-            const isPhone = whatsapp.length >= 10;
+            // Validação de telefone (mínimo 10 dígitos)
+            const phoneDigits = whatsapp.replace(/\D/g, '');
             
-            if (!isEmail && !isPhone) {
-                alert('Por favor, insira um WhatsApp ou Email válido.');
+            if (phoneDigits.length < 10) {
+                alert('Por favor, insira um WhatsApp válido com DDD.');
                 return;
             }
             
@@ -71,7 +70,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 body: JSON.stringify({
                     whatsapp: whatsapp,
-                    tipo: isEmail ? 'email' : 'whatsapp',
                     source: window.location.href
                 })
             })
@@ -294,8 +292,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // ===============================================
     // Console Easter Egg
     // ===============================================
-    console.log('%c⚡📄 Zap Nota', 'font-size: 24px; font-weight: bold; color: #25D366;');
+    console.log('%c⚡📄 Nota Fiscal no Zap', 'font-size: 24px; font-weight: bold; color: #25D366;');
     console.log('%cNotas fiscais pelo WhatsApp em 1 minuto', 'font-size: 14px; color: #666;');
-    console.log('%cVisite: notazap.com.br', 'font-size: 12px; color: #999;');
+    console.log('%cVisite: notafiscalnozap.com.br', 'font-size: 12px; color: #999;');
     
 });
